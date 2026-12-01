@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  TEMPLATE: build.mjs vervangt de plaatshouders.
+  dubbele accolades     = gewone tekst (speciale tekens zoals & en < worden veilig gemaakt)
+  driedubbele accolades = een blok HTML dat build.mjs zelf maakt
+  [[hero]] en [[secties]] = stukken template uit heros/ en secties/, gekozen per lay-out
+  Commentaar verdwijnt bij het bouwen, behalve commentaar dat met een ! begint (fotobronnen).
+-->
+<html lang="nl-BE" data-thema="{{thema}}" data-layout="{{layout}}" data-slug="{{slug}}" style="--naamlang:{{naamlang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Verplicht voor demo's: niet in zoekmachines -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Verklapt het geheime demo-adres niet aan sites waar je naartoe klikt -->
+  <meta name="referrer" content="no-referrer">
+
+  <title>{{paginaTitel}}</title>
+  <meta name="description" content="{{beschrijving}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph: wat WhatsApp, Facebook of een mailprogramma toont als je de link deelt -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:title" content="{{naam}} (voorbeeldsite)">
+  <meta property="og:description" content="{{beschrijving}}">
+  <meta property="og:image" content="{{ogAdres}}fotos/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ogAlt}}">
+  {{{ogUrl}}}
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- JSON-LD: dezelfde gegevens, maar leesbaar voor Google. Op de echte site helpt dit om
+       uren en telefoon in de zoekresultaten te tonen. Door noindex doet het op de demo niets. -->
+  <script type="application/ld+json">{{{jsonLd}}}</script>
+
+  <!-- Staat bewust hier en niet in script.js: moet klaar zijn vóór de pagina zichtbaar wordt -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.getItem("modus-" + document.documentElement.dataset.slug) === "licht") document.documentElement.dataset.modus = "licht"; } catch {}
+  </script>
+  <link rel="preload" href="fonts/{{font}}" as="font" type="font/woff2" crossorigin>
+  <!-- build.mjs zet basis.css en het thema hier rechtstreeks in de pagina: dat spaart een extra download -->
+  <style>{{{css}}}</style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+
+  <!-- Verplicht voor demo's -->
+  <aside class="demobalk" aria-label="Over deze voorbeeldsite">
+    <p class="demo-lang"><strong>Voorbeeld gemaakt door Semir.</strong> Dit is geen officiële website van {{naam}}.</p>
+    <p class="demo-kort"><strong>Voorbeeld door Semir</strong> · geen officiële site</p>
+  </aside>
+
+  <header class="kop">
+    <a class="kop-naam" href="#top">{{naam}}</a>
+    <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span class="onzichtbaar">Menu</span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Hoofdmenu">
+{{{navigatie}}}
+      {{{modusknop}}}
+    </nav>
+    <a class="knop kop-bel" href="tel:{{telLink}}">Bel</a>
+  </header>
+
+[[hero]]
+  <main id="inhoud">
+[[secties]]
+    <!-- Voor de eigenaar van de zaak. Zelfde stijl als de demobalk: zo herken je wat van Semir komt -->
+    <aside class="eigenaar" aria-labelledby="eigenaar-kop">
+      <div class="in">
+        <div>
+          <h2 id="eigenaar-kop">Wil je deze website voor jouw zaak?</h2>
+          <p>Zo vinden nieuwe klanten je op Google en bellen ze meteen.</p>
+        </div>
+        <a class="knop" href="{{mailLink}}">Mail Semir</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="voet">
+    <div class="in">
+      <p>{{naam}}, {{adresTekst}}</p>
+      <p>Voorbeeldsite gemaakt door Semir. Geen officiële website van {{naam}}.</p>
+      <p>{{fotocredit}}</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Leads en notities: nooit op GitHub
+*.xlsx
+data/
+
+# Oude uitvoermap (de sites staan nu in docs/)
+dist/
+
+# Standaard
+node_modules/
+.env
+.DS_Store
+Thumbs.db

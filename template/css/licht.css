@@ -1,0 +1,101 @@
+/* =========================================================
+   LICHT THEMA (kapsalons). Alleen vormen en letters: de kleuren staan in basis.css.
+   ========================================================= */
+:root {
+  --titel: "Fraunces", Georgia, serif;
+  --titel-dikte: 500; --titel-stijl: none; --titel-hoogte: 1.1;
+  --h2: clamp(2rem, 4.4vw, 3.25rem);
+  --rond: 999px;
+  --boog: 50vw 50vw 0 0;
+}
+
+/* ---------- Hero ---------- */
+.hero .in { padding-block: 2.5rem 4rem; }
+.plaats { font-size: 1.125rem; font-weight: 600; color: var(--z); }
+.titel { line-height: 1; letter-spacing: -.015em; }
+.regel-klein { --max: clamp(1.7rem, 4vw, 2.75rem); letter-spacing: 0; line-height: 1.2; }
+.regel-groot { --max: min(11.5rem, 33vw); padding-bottom: .06em; }
+/* .hero-beeld is alleen de plaats en de breedte; .hero-foto erin is het kader met de vaste verhouding */
+.hero-beeld { position: relative; }
+.hero-beeld .hero-foto { border-radius: var(--boog); }
+
+/* Lay-out 1: boog, met een lichte vorm erachter en een tweede foto erover */
+.hero-boog .hero-beeld { width: min(78%, 22rem); margin: 3.25rem 1rem 1.75rem auto; }
+.hero-boog .hero-foto { aspect-ratio: 1; }
+.hero-boog .hero-beeld::before { content: ""; position: absolute; inset: 0; background: var(--k); border-radius: var(--boog); transform: translate(1rem, -1.4rem); }
+.tweede { position: absolute; left: -22%; bottom: -1.75rem; width: 42%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: .5rem solid var(--v); border-radius: var(--boog); background: var(--v); }
+
+/* Lay-out 2: etalage, titel over de volle breedte en een brede boog */
+.hero-etalage .in { padding-bottom: 3rem; }
+.hero-etalage .hero-titel { display: grid; gap: .25rem; }
+.hero-etalage .hero-beeld { margin-block: 2.25rem; }
+.hero-etalage .hero-foto { aspect-ratio: 5 / 4; }
+.hero-etalage .hero-beeld::before { content: ""; position: absolute; inset: -.9rem -.9rem 0; border: 1px solid var(--l); border-bottom: 0; border-radius: var(--boog); }
+
+/* Lay-out 3: kleurvlak, een lichtgrijs vlak met een boog die op de onderrand staat */
+.hero-kleurvlak .in { padding-block: 2.5rem 0; }
+.hero-kleurvlak .hero-beeld { width: min(84%, 22rem); margin: 3.5rem auto 0; }
+.hero-kleurvlak .hero-foto { aspect-ratio: 1; }
+.hero-kleurvlak .hero-beeld::before { content: ""; position: absolute; inset: -.9rem -.9rem 0; border: 1px solid var(--l); border-bottom: 0; border-radius: var(--boog); }
+
+/* ---------- Secties ---------- */
+.kopje { font-size: 1.25rem; line-height: 1.3; }
+.punten { display: grid; gap: .5rem; margin-top: 1.25rem; }
+.punt { font-size: clamp(1.75rem, 4.6vw, 3.25rem); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; padding-block: .35em; }
+.punt + .punt { border-top: 1px solid var(--l); }
+
+.prijzen-intro { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+.kaart { border-radius: 1rem; }
+.prijslijst dt { font-size: 1.125rem; }
+.prijslijst dd { font-family: var(--titel); font-size: 1.375rem; font-weight: 600; }
+
+.s-over .in { display: grid; gap: 1.5rem; }
+.over-groot { font-size: clamp(1.75rem, 3.8vw, 2.75rem); font-weight: 400; line-height: 1.2; max-width: 22ch; text-wrap: balance; letter-spacing: -.01em; }
+.over-rest { display: grid; gap: 1.25rem; max-width: 36em; font-size: 1.1875rem; }
+
+.bordkaart { border-radius: 1rem; min-height: 22rem; }
+
+/* ---------- Grotere schermen ---------- */
+@media (min-width: 48rem) {
+  .hero-boog .in { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 2rem; align-items: center; padding-block: 4rem 5.5rem; }
+  .hero-boog .hero-beeld { width: min(80%, 25rem); margin: 1.5rem 1.5rem 1.5rem auto; }
+  .hero-boog .hero-foto { aspect-ratio: 5 / 6; }
+  .hero-boog .hero-beeld::before { transform: translate(1.5rem, -1.75rem); }
+  .tweede { left: -30%; bottom: -2.5rem; border-width: .65rem; }
+
+  .hero-etalage .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem 3.5rem; padding-block: 3rem 0; }
+  .hero-etalage .hero-titel { grid-column: 1 / -1; }
+  .hero-etalage .hero-beeld { margin: .9rem .9rem 0; }
+  .hero-etalage .hero-foto { aspect-ratio: 4 / 3; }
+  .hero-etalage .hero-tekst { align-content: center; }
+  .hero-etalage .regel-groot { --max: min(11.5rem, 26vh); }
+
+  .hero-kleurvlak .in { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 3rem; align-items: end; padding-block: 4rem 0; }
+  .hero-kleurvlak .hero-tekst { align-self: center; padding-bottom: 4rem; }
+  .hero-kleurvlak .hero-beeld { width: min(88%, 29rem); margin: 2rem 1.8rem 0 auto; }
+  .hero-kleurvlak .hero-foto { aspect-ratio: 7 / 8; }
+
+  .s-waarom .in { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; align-items: start; }
+  .punten { margin-top: 0; gap: 0; }
+  .s-waarom .kopje { padding-top: 1.2rem; }
+  .s-over .in { grid-template-columns: 11rem minmax(0, 1fr); column-gap: 2rem; }
+  .s-over .over-groot, .s-over .over-rest { grid-column: 2; }
+  .s-over .kopje { padding-top: .7rem; }
+  .s-over .over-groot { grid-row: 1; }
+  .kaart { padding: 2.25rem 2.75rem; }
+
+  /* Lay-out etalage: drie punten naast elkaar in plaats van onder elkaar */
+  [data-layout="etalage"] .s-waarom .in, [data-layout="etalage"] .s-over .in { display: block; }
+  [data-layout="etalage"] .punten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 1rem; }
+  [data-layout="etalage"] .punt { font-size: clamp(1.5rem, 2.8vw, 2.25rem); border-top: 1px solid var(--l); padding-top: .6em; }
+  [data-layout="etalage"] .s-over .in { text-align: center; }
+  [data-layout="etalage"] .over-groot { margin: .5rem auto 1.5rem; }
+  [data-layout="etalage"] .over-rest { margin-inline: auto; }
+  /* Lay-out kleurvlak: punten verspringen, prijskaart links */
+  [data-layout="kleurvlak"] .s-waarom .in { display: block; }
+  [data-layout="kleurvlak"] .punt { border: 0; }
+  [data-layout="kleurvlak"] .punt:nth-child(2) { text-align: center; }
+  [data-layout="kleurvlak"] .punt:nth-child(3) { text-align: right; }
+  [data-layout="kleurvlak"] .s-prijzen .in { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
+  [data-layout="kleurvlak"] .s-prijzen .kaart { order: -1; }
+}

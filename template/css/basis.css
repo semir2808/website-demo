@@ -1,0 +1,251 @@
+/* =========================================================
+   BASIS: geldt voor beide thema's.
+   Alle kleuren staan samen in blok 0. Er zijn er bewust weinig: wit/lichtgrijs of
+   antraciet, grijze tekst en 1 ingetogen accent (knoppen, links en dunne lijnen).
+   Elke sectie heeft een "toon" die deze variabelen invult:
+   --v vlak   --t tekst   --z zachte tekst   --l lijn   --k kaart (het andere vlak)
+   --a accent (knoppen)   --oa tekst op het accent
+   ========================================================= */
+
+/* ---------- 0. Kleuren ----------
+   Licht palet: voor kapsalons, en voor de knop "Lichte versie" bij barbershops */
+:root {
+  color-scheme: light;
+  --c-vlak: #ffffff; --c-grijsvlak: #f5f5f6;
+  --c-tekst: #1c1e21; --c-zacht: #5a5d62; --c-lijn: #dcdde0;
+  --c-accent: #36505f; --c-opaccent: #ffffff;
+  --c-balk: #25282c;
+}
+/* Donker palet: antraciet, voor barbershops */
+:root[data-thema="donker"]:not([data-modus="licht"]) {
+  color-scheme: dark;
+  --c-vlak: #1c1e21; --c-grijsvlak: #25282c;
+  --c-tekst: #f2f2f3; --c-zacht: #b8bcc2; --c-lijn: #43474d;
+  --c-accent: #a9c0cf; --c-opaccent: #16181b;
+  --c-balk: #141619;
+}
+/* Twee tonen: de secties wisselen rustig af tussen deze twee vlakken */
+:root, .toon-basis { --v: var(--c-vlak); --k: var(--c-grijsvlak); --t: var(--c-tekst); --z: var(--c-zacht); --l: var(--c-lijn); --a: var(--c-accent); --oa: var(--c-opaccent); }
+.toon-zacht { --v: var(--c-grijsvlak); --k: var(--c-vlak); }
+
+/* ---------- 1. Lettertypes (Fontsource, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/oswald-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 700; font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+
+/* ---------- 2. Basis ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* plaats voor de vaste header bij een sprong */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--v); color: var(--t);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .25em; }
+h1, h2, .punt, .over-groot, .kop-naam {
+  font-family: var(--titel);
+  overflow-wrap: normal; word-break: keep-all; hyphens: none; /* een woord wordt nooit gesplitst */
+}
+h1, h2 { font-weight: var(--titel-dikte); text-transform: var(--titel-stijl); line-height: var(--titel-hoogte); }
+h2 { font-size: var(--h2); }
+
+/* Toetsenbord: dubbele rand, zichtbaar op elke achtergrond */
+:focus-visible { outline: 3px solid var(--t); outline-offset: 3px; box-shadow: 0 0 0 3px var(--v); }
+
+.onzichtbaar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .75rem 1rem; background: #fff; color: #000; }
+.skip:focus { top: 1rem; }
+
+.in { position: relative; width: min(100%, 76rem); margin-inline: auto; padding-inline: 1.25rem; }
+.sectie { position: relative; padding-block: clamp(4rem, 9vw, 8rem); overflow: clip; }
+[class*="toon-"] { background-color: var(--v); color: var(--t); }
+
+.knoppen { display: flex; flex-wrap: wrap; gap: .75rem; }
+.knop {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem;             /* groot genoeg voor een duim */
+  padding: .5rem 1.6rem;
+  border: 2px solid var(--a); border-radius: var(--rond);
+  background: var(--a); color: var(--oa);
+  font-weight: 700; text-decoration: none;
+}
+.knop-rand { background: transparent; color: var(--t); border-color: var(--t); }
+.knop:hover { text-decoration: underline; }
+a:not(.knop, .kop-naam, .bordkaart, .skip):hover { color: var(--a); }
+
+/* ---------- 3. Demobalk en voet (altijd donkergrijs) en verkoopbalk ---------- */
+.demobalk, .voet { background: var(--c-balk); color: #f2f2f3; }
+.demobalk { padding: .5rem 1.25rem; text-align: center; font-size: .9375rem; line-height: 1.35; }
+.eigenaar { background: var(--c-grijsvlak); border-top: 1px solid var(--l); }
+.demo-lang { display: none; }
+
+/* ---------- 4. Header ---------- */
+.kop {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3.75rem; padding: .25rem .5rem .25rem 1.25rem;
+  background: var(--v); color: var(--t); border-bottom: 1px solid var(--l);
+}
+.kop-naam {
+  font-weight: var(--titel-dikte); text-transform: var(--titel-stijl);
+  /* lange naam = kleinere letter, zodat hij op 1 regel past */
+  font-size: clamp(.8rem, calc((100vw - 5.5rem) / var(--naamlang)), 1.3rem);
+  line-height: 1.15; text-decoration: none; white-space: nowrap; padding-block: .5rem;
+}
+.kop-bel { display: none; }
+.hamburger { flex: none; display: none; width: 3rem; height: 3rem; padding: .7rem; border: 0; background: none; color: inherit; cursor: pointer; }
+.hamburger svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.js .hamburger { display: block; }   /* zonder JavaScript staat het menu gewoon open */
+.menu { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.menu a { padding-block: .6rem; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.modus { display: none; padding: .4rem 0; border: 0; background: none; cursor: pointer; color: var(--z); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .25em; }
+.js .modus { display: block; }
+@media (max-width: 59.99rem) {
+  .js .menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; padding: .5rem 1.25rem 1.25rem; background: var(--v); border-bottom: 1px solid var(--l); }
+  .js .menu.is-open { display: flex; }
+  .js .menu > * { padding-block: .8rem; font-size: 1.1875rem; border-bottom: 1px solid var(--l); }
+  .js .menu > :last-child { border-bottom: 0; }
+  html:not(.js) .kop { flex-wrap: wrap; }
+}
+
+/* ---------- 5. Hero (gemeenschappelijk) ----------
+   --b = breedte van een regel in em, berekend door build.mjs.
+   100cqi = breedte van .titelvak. Zo past elke regel altijd. */
+.hero { position: relative; isolation: isolate; overflow: clip; }
+.hero-tekst { display: grid; justify-items: start; gap: 1.15rem; }
+.titelvak { container-type: inline-size; width: 100%; }
+.regel { display: block; white-space: nowrap; font-size: min(var(--max), calc(97cqi / var(--b))); }
+.slogan { font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.4; max-width: 32ch; text-wrap: balance; }
+.status { display: flex; align-items: center; gap: .6em; font-weight: 600; }
+.status[hidden] { display: none; }
+.status::before { content: ""; flex: none; width: .62em; height: .62em; border: 2px solid currentColor; border-radius: 50%; }
+.status.is-open::before { background: var(--a); border-color: var(--a); }
+/* Foto's: het KADER krijgt de vaste verhouding (aspect-ratio) of hoogte, de foto vult het kader.
+   Door position: absolute rekent height: 100% altijd met het kader, en object-fit: cover
+   snijdt bij in plaats van uit te rekken. Zo kan een foto nooit vervormen. */
+.hero-foto, .galerij li { display: block; position: relative; overflow: hidden; background: var(--k); }
+.hero-foto img, .galerij img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 6. Secties (gemeenschappelijk) ---------- */
+.prijslijst > div { display: flex; align-items: baseline; gap: .6rem; padding-block: .6rem; }
+.prijslijst > div::before { content: ""; order: 1; flex: 1; min-width: 1.5rem; border-bottom: 1px solid var(--l); } /* lijntje tussen dienst en prijs */
+.prijslijst dd { order: 2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.noot { margin-top: 1rem; }
+.voorbeeldprijzen { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--l); font-weight: 600; line-height: 1.4; }
+.kaart { padding: 1.5rem 1.4rem; background: var(--k); border: 1px solid var(--l); }
+.prijzen-intro p { color: var(--z); max-width: 30ch; }
+.prijzen-intro a { color: var(--t); white-space: nowrap; }
+
+.uren { font-size: 1.125rem; }
+.uren > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .55rem; border-bottom: 1px solid var(--l); }
+.uren dd, .uren-kort dd { font-variant-numeric: tabular-nums; }
+.uren .dicht { color: var(--z); }
+.uren .is-vandaag { font-weight: 700; color: var(--t); border-bottom: 2px solid var(--a); } /* dunne accentlijn, geen gekleurd vlak */
+.status-groot { margin-block: 1rem 1.5rem; font-size: 1.1875rem; }
+
+.google { font-weight: 600; text-decoration-thickness: 2px; text-decoration-color: var(--a); }
+.galerij-kop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.75rem; }
+.galerij-kop p { color: var(--z); }
+
+/* Galerij. De verhoudingen volgen de foto's zelf (foto 1 is liggend 4:3, de rest staand 2:3),
+   zodat er zo weinig mogelijk afgesneden wordt. */
+.galerij { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 76rem); margin-inline: auto; padding-inline: 1.25rem; }
+.galerij li { aspect-ratio: 2 / 3; }
+.galerij li:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.galerij li:last-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+
+.s-contact address { margin: 1.25rem 0 1rem; font-style: normal; font-size: 1.25rem; display: grid; gap: .4rem; }
+.s-contact address a, .socials a { display: inline-block; padding-block: .3rem; }
+.socials { display: flex; gap: 0 1.5rem; margin-bottom: .75rem; }
+.uren-kort { max-width: 22rem; margin-bottom: 1.75rem; }
+.uren-kort > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .2rem; }
+
+.bordkaart {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-content: center; justify-items: center; gap: 1rem;
+  background: var(--k); color: var(--t); border: 1px solid var(--l);
+  min-height: 20rem; padding: 2rem 1rem; text-decoration: none;
+}
+@media (max-width: 47.99rem) { .bordkaart { margin-top: 2.5rem; } }
+.straten { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 14; opacity: .07; }
+.bord { display: grid; justify-items: center; padding: .8rem 1.5rem .7rem; border-radius: 4px; line-height: 1.2; text-align: center; }
+.bord, .bord-nr { background: var(--t); color: var(--k); }
+.bord-straat { font-size: clamp(1.25rem, 5.4vw, 1.8rem); font-weight: 700; }
+.bord-plaats { font-size: 1rem; }
+.bord-nr { padding: .2rem .9rem; border-radius: 4px; font-size: 1.5rem; font-weight: 700; }
+.bord-route { margin-top: .4rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.bordkaart:hover .bord { transform: rotate(-1.5deg); }
+.bord { transition: transform .2s; }
+
+.eigenaar { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.eigenaar .in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.eigenaar h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+.eigenaar p { margin-top: .5rem; font-size: 1.125rem; }
+.voet { padding-block: 2rem; font-size: .9375rem; }
+
+/* ---------- 7. Scroll-animatie ----------
+   De klasse .beweeg komt van script.js en alleen als bewegen mag.
+   Zonder JavaScript is alles dus gewoon zichtbaar. */
+.beweeg [data-in] { opacity: 0; transform: translateY(1.5rem); transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.beweeg [data-in].is-in { opacity: 1; transform: none; }
+.beweeg .punt[data-in] { transform: translateX(-1rem); }
+.beweeg .punt[data-in].is-in { transform: none; }
+
+/* ---------- 8. Grotere schermen ---------- */
+@media (max-width: 47.99rem) {
+  .demobalk { font-size: clamp(.75rem, 3.6vw, .9375rem); white-space: nowrap; padding-inline: .5rem; }
+}
+@media (min-width: 48rem) {
+  .demo-lang { display: block; }
+  .demo-kort { display: none; }
+  .in, .galerij { padding-inline: 2.5rem; }
+  .s-prijzen .in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 4rem; align-items: start; }
+  .s-uren .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .s-contact .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: stretch; }
+
+  .galerij { gap: 1rem; }
+  /* groot: een grote foto met drie smalle ernaast, alle vier (bijna) even hoog */
+  .g-groot { grid-template-columns: 2fr 1fr 1fr 1fr; align-items: start; }
+  .g-groot li:nth-child(n) { grid-column: auto; aspect-ratio: 2 / 3; }
+  .g-groot li:first-child { aspect-ratio: 4 / 3; }
+  /* trap: elke foto staat een trede lager */
+  .g-trap { grid-template-columns: 1.7fr 1fr 1fr 1fr; align-items: start; }
+  .g-trap li:nth-child(n) { grid-column: auto; aspect-ratio: 2 / 3; }
+  .g-trap li:first-child { aspect-ratio: 1; }
+  .g-trap li:nth-child(2) { margin-top: 3rem; } .g-trap li:nth-child(3) { margin-top: 1.5rem; } .g-trap li:nth-child(4) { margin-top: 4.5rem; }
+  /* strook: brede foto boven, drie staande eronder */
+  .g-strook { grid-template-columns: repeat(3, 1fr); }
+  .g-strook, .galerij-kop:has(+ .g-strook) { max-width: 65rem; } /* niet breder dan het fotobestand, anders wordt het wazig */
+  .g-strook li:nth-child(n) { grid-column: auto; aspect-ratio: 3 / 4; }
+  .g-strook li:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+@media (min-width: 60rem) {
+  html { scroll-padding-top: 6rem; }
+  .js .hamburger { display: none; }
+  .demobalk { position: sticky; top: 0; z-index: 11; min-height: 2.25rem; }
+  .kop { top: 2.25rem; display: grid; grid-template-columns: 1fr auto 1fr; padding: .5rem max(2.5rem, 50% - 35.5rem); }
+  .menu { gap: 0 2rem; align-items: center; }
+  .kop-bel { display: inline-flex; justify-self: end; min-height: 2.5rem; padding: .2rem 1.25rem; }
+}
+
+/* Wie bewegingen uitzet op zijn toestel, krijgt er geen */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

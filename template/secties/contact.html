@@ -1,0 +1,26 @@
+    <section id="contact" class="sectie s-contact toon-{{toon}}">
+      <div class="in">
+        <div data-in>
+          <h2>{{kopContact}}</h2>
+          <address>
+            {{{adres}}}
+            {{{telefoons}}}
+          </address>
+          {{{socials}}}
+          <dl class="uren-kort">
+{{{urenKort}}}
+          </dl>
+          <div class="knoppen">
+            <a class="knop" href="tel:{{telLink}}">Bel voor een afspraak</a>
+            {{{boekingsknop}}}
+          </div>
+        </div>
+        <!-- Geen echte kaart: een getekend straatnaambord dat naar de route linkt -->
+        <a class="bordkaart" data-in href="{{routeLink}}" target="_blank" rel="noopener noreferrer">
+          <svg class="straten" viewBox="0 0 500 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 300C120 270 180 330 290 280S430 140 530 150M70-20c10 120 90 180 70 300s30 110 20 160M380-20c-40 90 10 160-30 240s-20 130 10 220M-20 110c140 30 260-30 540 20"/></svg>
+          <span class="bord"><span class="bord-straat">{{straat}}</span><span class="bord-plaats">{{postplaats}}</span></span>
+          <span class="bord-nr">{{huisnummer}}</span>
+          <span class="bord-route">Route in Google Maps<span class="onzichtbaar"> (nieuw tabblad)</span></span>
+        </a>
+      </div>
+    </section>
